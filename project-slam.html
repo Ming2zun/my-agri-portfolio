@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目详情 | SLAM 自动导航系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="navigation">
+        <div class="logo">MING_2ZUN<span class="logo-dot">.AI</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">返回主页 &lt;</a></li>
+                <li><a href="#fusion">融合机制</a></li>
+                <li><a href="#control">控制环路</a></li>
+                <li><a href="#contact" class="cta-link">接入指令</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="project-header">
+        <div class="project-meta" style="color: var(--color-secondary);">项目代号: ALGO-AGRI-S4.0</div>
+        <h1>纯跟踪 SLAM 自动导航系统（Pure-tracking-slam...）</h1>
+        <p class="tagline">基于 ROS 2 架构的多传感器实时融合（RTK/IMU/LiDAR）与高精度纯跟踪控制实现。</p>
+        <div class="project-badges">
+            <span class="badge primary-badge">ROS 2</span>
+            <span class="badge secondary-badge">SLAM</span>
+            <span class="badge secondary-badge">Pure Pursuit</span>
+            <span class="badge secondary-badge">Gazebo 仿真</span>
+        </div>
+    </section>
+
+    <section id="fusion" class="project-section flow-diagram glow-border">
+        <h2>传感器融合机制 (SENSOR FUSION PIPELINE)</h2>
+        
+        <div class="flow-step">
+            <div class="step-icon" style="border-color: var(--color-primary);">GNSS/RTK</div>
+            <h3>高精度绝对定位</h3>
+            <p>提供厘米级全球坐标基准，用于初始化和漂移修正。</p>
+        </div>
+        
+        <div class="flow-arrow">+</div>
+
+        <div class="flow-step">
+            <div class="step-icon" style="border-color: var(--color-data);">IMU</div>
+            <h3>惯性导航与姿态估计</h3>
+            <p>实时提供角速度、加速度数据，平滑瞬间位置波动。</p>
+        </div>
+
+        <div class="flow-arrow">+</div>
+        
+        <div class="flow-step">
+            <div class="step-icon" style="border-color: var(--color-secondary);">LiDAR</div>
+            <h3>环境 SLAM 建图</h3>
+            <p>通过 Lidar 数据进行局部环境感知，动态建图与定位。</p>
+        </div>
+
+        <div class="flow-arrow">=</div>
+        
+        <div class="flow-step">
+            <div class="step-icon" style="border-color: white; color: white;">EKF</div>
+            <h3>核心：扩展卡尔曼滤波</h3>
+            <p>通过 EKF 融合多源数据，输出高鲁棒性的全局姿态。</p>
+        </div>
+        
+    </section>
+
+    <section id="control" class="project-section results-table">
+        <h2>控制环路指标 (CONTROL LOOP MATRIX)</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>指标名称</th>
+                    <th>纯跟踪参数</th>
+                    <th>Gazebo 仿真结果</th>
+                    <th>控制优势</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>平均横向跟踪误差</td>
+                    <td>查找距离 $L_d = 2.5 \text{m}$</td>
+                    <td class="result-highlight">$< 5 \text{cm}$</td>
+                    <td><span class="positive-change">超高稳定度</span></td>
+                </tr>
+                <tr>
+                    <td>系统控制频率</td>
+                    <td>目标频率 $50 \text{Hz}$</td>
+                    <td class="result-highlight">$49.5 \text{Hz}$</td>
+                    <td><span class="positive-change">实时响应</span></td>
+                </tr>
+                <tr>
+                    <td>轨迹平滑度（曲率变化）</td>
+                    <td>-</td>
+                    <td class="result-highlight">$0.05 \text{m}^{-1} \text{ Max}$</td>
+                    <td><span class="positive-change">低机械磨损</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="project-cta-footer">
+            <a href="https://github.com/Ming2zun/Pure-tracking-slam-automatic-navigation-system" target="_blank" class="button primary-cta">深入分析源码 &rarr;</a>
+        </div>
+    </section>
+
+
+    <footer id="contact" class="footer-contact">
+        <h2>接入指令 | CONTACT SYSTEM</h2>
+        <p>对高精度农业导航系统有疑问或合作意向？</p>
+        <div class="contact-links">
+            <a href="mailto:909203969@qq.com" class="button secondary-cta">
+                发送邮件给 909203969@qq.com
+            </a>
+            <a href="https://github.com/Ming2zun" target="_blank" class="github-link">
+                GitHub Repository
+            </a>
+        </div>
+        <p class="copyright">&copy; 2024 Ming2zun. System Version 3.0.0</p>
+    </footer>
+
+</body>
+</html>

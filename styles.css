@@ -1,0 +1,414 @@
+/* 核心科幻配色：引入霓虹青和深蓝 */
+:root {
+    --color-bg-dark: #070914; /* 更深的背景 */
+    --color-primary: #3fb950; /* 绿色，保留农业主题 */
+    --color-secondary: #00d4ff; /* 霓虹青色，科幻高亮 */
+    --color-data: #ff9f43; /* 亮橙色，用于数据 */
+    --color-border: #1a2536; /* 边框深色 */
+}
+
+/* 基础设置 */
+body {
+    font-family: 'Consolas', 'Courier New', monospace; /* 使用等宽字体，增加代码和科幻感 */
+    line-height: 1.6;
+    background-color: var(--color-bg-dark);
+    color: #c9d1d9; 
+    margin: 0;
+    padding: 0;
+}
+
+/* 布局容器 */
+.hero-section, .focus-section, .projects-section, .about-section, .footer-contact {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+/* 导航栏样式 */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #0b0f1a; 
+    border-bottom: 1px solid var(--color-border);
+}
+.navigation .logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--color-secondary); /* LOGO使用霓虹青 */
+    text-shadow: 0 0 5px rgba(0, 212, 255, 0.5); /* LOGO发光 */
+}
+.navigation .logo-dot {
+    color: var(--color-primary);
+}
+.navigation nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+.navigation nav ul li a {
+    color: #c9d1d9;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: color 0.3s;
+}
+.navigation nav ul li a:hover {
+    color: var(--color-secondary); 
+    text-shadow: 0 0 8px rgba(0, 212, 255, 0.8);
+}
+
+/* 英雄区 (Hero) 样式 - 背景图片和科幻叠加 */
+.hero-section {
+    padding: 150px 20px; 
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    /* --- 背景图片设置 START --- */
+    /* 请替换为您的农机图片路径，或使用下面的占位图链接。
+       示例：url('your-tractor-image.jpg')
+    */
+    background-image: linear-gradient(rgba(7, 9, 20, 0.9), rgba(7, 9, 20, 0.8)), 
+                      url('https://source.unsplash.com/random/1600x800/?tractor,field,gps'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* --- 背景图片设置 END --- */
+    
+    border-bottom: 2px solid var(--color-secondary); 
+}
+
+.hero-section h1 {
+    font-size: 3.2em;
+    margin-bottom: 20px;
+    color: white;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.6); 
+}
+.hero-section .subtitle {
+    font-size: 1.2em;
+    color: #8b949e; 
+    margin-bottom: 40px;
+}
+.highlight-data {
+    color: var(--color-data); 
+    font-weight: bold;
+}
+
+/* 按钮样式 (CTA) */
+.button {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 4px; 
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+.primary-cta {
+    background-color: var(--color-primary); 
+    color: var(--color-bg-dark);
+    border: none;
+}
+.primary-cta:hover {
+    background-color: #58c96a;
+    box-shadow: 0 0 15px rgba(63, 185, 80, 0.8); 
+}
+
+/* --- 技术焦点区 (Tech Focus) 样式 --- */
+.focus-section {
+    padding: 80px 20px;
+    background-color: #0b0f1a;
+    border-bottom: 1px solid var(--color-border);
+}
+.focus-section h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    color: var(--color-secondary);
+    text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+}
+.focus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+.data-card {
+    padding: 25px;
+    background-color: #1a202c;
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
+    position: relative;
+    overflow: hidden;
+}
+.data-value {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: var(--color-data);
+    margin-bottom: 5px;
+}
+.data-label {
+    color: #8b949e;
+    font-size: 0.9em;
+}
+
+/* 发光边框效果 (Glow Effect) */
+.glow-border {
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+    transition: box-shadow 0.3s;
+}
+.glow-border:hover {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+}
+
+/* 模拟图表条（科幻感） */
+.data-chart-bar {
+    height: 3px;
+    background-color: var(--color-primary);
+    margin: 15px auto 0;
+    box-shadow: 0 0 8px var(--color-primary);
+}
+
+
+/* 项目作品集样式 */
+.projects-section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--color-primary);
+}
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+}
+.project-card {
+    background-color: #1a202c;
+    padding: 25px;
+    border-radius: 6px;
+    border: 1px solid var(--color-border); 
+}
+.project-card:hover {
+    transform: none; 
+}
+.project-tag {
+    color: var(--color-data); 
+    font-size: 0.9em;
+    margin-bottom: 10px;
+    display: block;
+}
+.github-link {
+    color: var(--color-secondary); 
+    text-decoration: none;
+    display: block;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+/* 关于我区域样式 */
+.about-section {
+    padding: 80px 20px;
+    background-color: #0d121c; 
+    border-top: 1px dashed var(--color-border); 
+}
+.about-section h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    color: #c9d1d9;
+}
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.0em; 
+    line-height: 1.7;
+}
+.about-content ul {
+    list-style: none;
+    padding-left: 0;
+}
+.about-content ul li {
+    /* 使用 SVG 数据 URI 作为列表项符号 (绿色对勾) */
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="%233fb950"><path d="M9 20l-7-7 3-3 4 4 8.5-8.5 3.5 3.5z"/></svg>') no-repeat left 6px;
+    background-size: 16px;
+    padding-left: 30px;
+    margin-bottom: 10px;
+}
+
+
+/* 尾部/联系区样式 */
+.footer-contact {
+    text-align: center;
+    border-top: 1px solid var(--color-secondary); 
+    margin-top: 80px;
+    padding-bottom: 40px;
+}
+.footer-contact h2 {
+    color: var(--color-secondary);
+}
+.contact-links a {
+    margin: 0 15px;
+}
+.secondary-cta {
+    background-color: transparent;
+    border: 1px solid var(--color-secondary);
+    color: var(--color-secondary);
+}
+.secondary-cta:hover {
+    background-color: #0b0f1a;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+.copyright {
+    margin-top: 30px;
+    font-size: 0.8em;
+    color: #555c68;
+}
+
+/* --- 项目详情页 (Project Detail) 样式 (用于 project-detail.html) --- */
+
+/* 通用项目区块 */
+.project-section {
+    padding: 50px 20px;
+    margin-bottom: 40px;
+}
+.project-section h2 {
+    color: var(--color-secondary);
+    text-align: left;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+    padding-bottom: 10px;
+}
+
+/* 项目头部样式 */
+.project-header {
+    padding: 80px 20px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-bottom: 1px dashed var(--color-border);
+}
+.project-meta {
+    color: var(--color-primary);
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+.project-header h1 {
+    font-size: 2.5em;
+    color: white;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+    margin-bottom: 10px;
+}
+.tagline {
+    color: #a8b3be;
+    font-size: 1.1em;
+}
+.project-badges {
+    margin-top: 20px;
+}
+.badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 0.8em;
+    font-weight: bold;
+    margin-right: 10px;
+}
+.primary-badge {
+    background-color: var(--color-primary);
+    color: var(--color-bg-dark);
+}
+.secondary-badge {
+    background-color: transparent;
+    border: 1px solid var(--color-secondary);
+    color: var(--color-secondary);
+}
+
+/* --- 数据流架构 (Flow Diagram) 样式 --- */
+.flow-diagram {
+    background-color: #0b0f1a;
+    border: 1px solid var(--color-border);
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+.flow-step {
+    flex-basis: 20%;
+}
+.step-icon {
+    width: 40px;
+    height: 40px;
+    line-height: 38px;
+    margin: 0 auto 15px;
+    border: 2px solid var(--color-data);
+    color: var(--color-data);
+    border-radius: 50%;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(255, 159, 67, 0.5); 
+}
+.flow-arrow {
+    font-size: 2em;
+    color: var(--color-secondary);
+    text-shadow: 0 0 5px rgba(0, 212, 255, 0.5);
+}
+.flow-step h3 {
+    color: var(--color-secondary);
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+.flow-step p {
+    font-size: 0.9em;
+    color: #8b949e;
+}
+
+/* --- 性能指标表格 (Results Table) 样式 --- */
+.results-table {
+    max-width: 1000px;
+    margin: 40px auto;
+}
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #1a202c;
+}
+.data-table th, .data-table td {
+    border: 1px solid var(--color-border);
+    padding: 15px;
+    text-align: left;
+    font-size: 1em;
+}
+.data-table thead th {
+    background-color: #0b0f1a;
+    color: var(--color-secondary);
+    font-weight: normal;
+    text-transform: uppercase;
+}
+.result-highlight {
+    color: var(--color-data);
+    font-weight: bold;
+}
+.positive-change {
+    color: var(--color-primary); 
+    font-weight: bold;
+}
+.project-cta-footer {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .navigation nav ul {
+        display: none; 
+    }
+    .hero-section h1 {
+        font-size: 2.2em;
+    }
+    .flow-diagram {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .flow-arrow {
+        transform: rotate(90deg);
+        margin: 10px 0;
+    }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目详情 | Farmland Path Planning</title>
+    <link rel="stylesheet" href="styles.css">
+    </head>
+<body>
+
+    <header class="navigation">
+        <div class="logo">MING_2ZUN<span class="logo-dot">.AI</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">返回主页 &lt;</a></li>
+                <li><a href="#architecture">算法架构</a></li>
+                <li><a href="#results">性能指标</a></li>
+                <li><a href="#contact" class="cta-link">接入指令</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="project-header">
+        <div class="project-meta">项目代号: ALGO-AGRI-P3.1</div>
+        <h1>农田覆盖路径规划优化库（Farmland-Path-Planning）</h1>
+        <p class="tagline">基于复杂地块拓扑分析，实现路径重复率和回转效率的极致优化。</p>
+        <div class="project-badges">
+            <span class="badge primary-badge">Python</span>
+            <span class="badge secondary-badge">Shapely GIS</span>
+            <span class="badge secondary-badge">路径规划</span>
+            <span class="badge secondary-badge">效率提升 18%</span>
+        </div>
+    </section>
+
+    <section id="architecture" class="project-section flow-diagram glow-border">
+        <h2>系统数据流架构 (FLOW ARCHITECTURE)</h2>
+        
+        <div class="flow-step">
+            <div class="step-icon">A</div>
+            <h3>数据输入：地块拓扑</h3>
+            <p>接收不规则农田地块的边界矢量数据（GIS/KML）。</p>
+        </div>
+        
+        <div class="flow-arrow">&rarr;</div>
+
+        <div class="flow-step">
+            <div class="step-icon">B</div>
+            <h3>核心算法：路径生成</h3>
+            <p>利用**边界分析法**和**最短路径模型**计算主要作业线。</p>
+        </div>
+
+        <div class="flow-arrow">&rarr;</div>
+        
+        <div class="flow-step">
+            <div class="step-icon">C</div>
+            <h3>优化模块：回转路径</h3>
+            <p>应用**曲线拟合**和**卡尔曼滤波**原理优化农机田头回转路径。</p>
+        </div>
+
+        <div class="flow-arrow">&rarr;</div>
+        
+        <div class="flow-step">
+            <div class="step-icon">D</div>
+            <h3>结果输出：作业指令</h3>
+            <p>输出优化后的作业路径点和速度指令到 GNSS/控制单元。</p>
+        </div>
+        
+    </section>
+
+    <section id="results" class="project-section results-table">
+        <h2>性能指标 (PERFORMANCE MATRIX)</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>指标名称</th>
+                    <th>传统方法（基准）</th>
+                    <th>我的算法（V3.1）</th>
+                    <th>提升幅度</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>平均路径重复覆盖率</td>
+                    <td>$6.5\%$</td>
+                    <td class="result-highlight">$0.8\%$</td>
+                    <td><span class="positive-change">降低 87%</span></td>
+                </tr>
+                <tr>
+                    <td>田头回转总距离</td>
+                    <td>$450 \text{m}$ / 轮</td>
+                    <td class="result-highlight">$370 \text{m}$ / 轮</td>
+                    <td><span class="positive-change">减少 $18\%$</span></td>
+                </tr>
+                <tr>
+                    <td>算法实时性（处理速度）</td>
+                    <td>$1.2 \text{s}$ / 地块</td>
+                    <td class="result-highlight">$0.4 \text{s}$ / 地块</td>
+                    <td><span class="positive-change">提升 200%</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="project-cta-footer">
+            <a href="https://github.com/Ming2zun/Farmland-Path-Planning" target="_blank" class="button primary-cta">深入分析源码 &rarr;</a>
+        </div>
+    </section>
+
+
+    <footer id="contact" class="footer-contact">
+        <h2>接入指令 | CONTACT SYSTEM</h2>
+        <p>对高精度农业导航系统有疑问或合作意向？</p>
+        <div class="contact-links">
+            <a href="mailto:909203969@qq.com" class="button secondary-cta">
+                发送邮件给 909203969@qq.com
+            </a>
+            <a href="https://github.com/Ming2zun" target="_blank" class="github-link">
+                GitHub Repository
+            </a>
+        </div>
+        <p class="copyright">&copy; 2024 Ming2zun. System Version 3.0.0</p>
+    </footer>
+
+</body>
+</html>
